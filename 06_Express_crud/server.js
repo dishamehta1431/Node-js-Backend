@@ -17,7 +17,7 @@ const taskList = [
 app.get("/tasklist", (req, res, next) => {
   try {
     if (taskList.length === 0) {
-      res.status(200).json({ message: "no task data found" });
+      res.status(404).json({ message: "no task data found" });
     }
 
     res.status(200).json({
@@ -53,6 +53,108 @@ app.post("/add", (req, res, next) => {
     .json({ success: true, message: "new task added successfully", newtask });
 });
 
+// get data from id through
+
+app.get("/task/:id", (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const task = taskList.find((t) => t.id === Number(id));
+
+    if (taskList.length == -1) {
+      res.status(404).json({ message: "no task data found" });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "task data found successfully",
+      total: taskList.length,
+      taskList,
+    });
+  } catch (error) {
+    next(new HttpError(error.message, 500));
+  }
+});
+
+// update using patch
+
+app.patch("/updatetask", (req, res, next) => {
+  try {
+    const id = parseInt(req.params.id);
+
+    const taskFound = taskList.find((t) => t.id === id);
+
+    if (!taskFound) {
+      next(new HttpError("task not found with this is", 404));
+    }
+
+    const { task, desc } = req.body;
+
+    if (task && task.trim() !== "") {
+      taskFound.task = task;
+    }
+
+    if (desc && desc.trim() !== "") {
+      taskFound.desc = desc;
+    }
+
+    res.status(200).json({ message: "updated successfully...", taskFound });
+  } catch (error) {
+    next(new HttpError(error.message, 500));
+  }
+});
+
+// update using put
+
+app.put("/update", (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+
+    const index = taskList.findIndex((t) => t.id === id);
+
+    if (index === -1) {
+      next(new HttpError("task not found with this index"));
+    }
+
+    const { task, desc } = req.body;
+
+    taskList[index] = {
+      id: taskList[index].id,
+      task,
+      desc,
+    };
+
+    const update = taskList[index];
+
+    req.status(200).json({ message: "task updated successfully!!", update });
+  } catch (error) {
+    next(new HttpError(error.message, 500));
+  }
+});
+
+// delete operation
+
+app.delete("/delete/:id", (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const index = taskList.findIndex((t) => t.id === Number(id));
+
+    if (index === -1) {
+      res.status(404).json({ message: "no task data found" });
+    }
+
+    taskList.splice(index, 1);
+
+    res.status(200).json({
+      success: true,
+      message: "task data deleted successfully",
+    });
+  } catch (error) {
+    next(new HttpError(error.message, 500));
+  }
+});
+
 // / undefine routes
 
 app.use((req, res, next) => {
@@ -62,7 +164,7 @@ app.use((req, res, next) => {
 // centralize error handling
 
 app.use((error, req, res, next) => {
-    console.log(error)
+  console.log(error);
   if (res.headersSent) {
     next(error);
   }
