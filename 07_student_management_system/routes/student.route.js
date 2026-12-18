@@ -10,6 +10,14 @@ router.post("/add", studentController.add);
 
 router.get("/studentList", studentController.allStudents);
 
+router.delete("/deleteAll", studentController.deleteAll);
+
+router.patch("/manual/:id", studentController.manualUpdate);
+
 router.get("/:id", studentController.getStudentById);
+
+router.delete("/:id", studentController.deleteStudentById);
+
+router.patch("/:id", studentController.updateStudent);
 
 export default router;
