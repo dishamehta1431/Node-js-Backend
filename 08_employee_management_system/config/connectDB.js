@@ -2,14 +2,15 @@ import mongoose from "mongoose";
 
 async function connectDB() {
   try {
-    const connect = await mongoose.connect(
-      "mongodb://127.0.0.1:27017/employee",
-    );
+    const connect = await mongoose.connect(process.env.MONGO_URI);
 
-    console.log("DB connected");
+    console.log("DB connected successfully");
     return connect;
+
   } catch (error) {
-    console.log(error);
+    console.log("MongoDB Connection Error:", error.message);
+    throw error;
   }
 }
+
 export default connectDB;

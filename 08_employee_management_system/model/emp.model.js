@@ -16,6 +16,10 @@ const employeeSchema = mongoose.Schema({
     require: true,
     unique: true,
   },
+  salary: {
+    type: Number,
+    require: true,
+  },
   designation: {
     type: String,
     require: true,
@@ -33,6 +37,6 @@ const employeeSchema = mongoose.Schema({
   },
 });
 
-const employeeModel = mongoose.model("employee", employeeSchema);
+const employeeModel = mongoose.model("employees", employeeSchema);
 
 export default employeeModel;

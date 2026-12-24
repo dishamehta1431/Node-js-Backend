@@ -1,7 +1,11 @@
 import express from "express";
+import dotenv from "dotenv";
+
 import HttpError from "./middleware/HttpError.js";
 import connectDB from "./config/connectDB.js";
 import empRouter from "./routes/emp.route.js";
+
+dotenv.config({ path: "./.env" });
 
 const app = express();
 
