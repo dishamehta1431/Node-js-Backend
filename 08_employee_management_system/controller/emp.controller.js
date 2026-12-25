@@ -4,7 +4,7 @@ import HttpError from "../middleware/HttpError.js";
 
 const register = async (req, res, next) => {
   try {
-    const { name, email,salary, designation, phoneNumber } = req.body;
+    const { name, email, salary, designation, phoneNumber } = req.body;
 
     const newEmployee = new employeeModel({
       name,
@@ -31,4 +31,21 @@ const register = async (req, res, next) => {
   }
 };
 
-export default { register };
+const allEmployee = async (req, res, next) => {
+  try {
+    const empList = await employeeModel.find({});
+
+    if (empList.length === 0) {
+      return next(new HttpError(404, "employee data not found"));
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "employee data found sucessfully",
+      empList,
+    });
+  } catch (error) {
+    next(new HttpError(500, error.message));
+  }
+};
+export default { register, allEmployee };

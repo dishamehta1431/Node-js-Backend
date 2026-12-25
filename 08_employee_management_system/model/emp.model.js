@@ -24,6 +24,7 @@ const employeeSchema = mongoose.Schema({
     type: String,
     require: true,
     enum: ["HR", "Manager", "Developer", "Designer", "Employee"],
+    default: "Employee",
   },
   phoneNumber: {
     type: Number,
